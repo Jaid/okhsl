@@ -3,9 +3,9 @@ on:
   workflow_dispatch:
     inputs:
       bumpAmount:
-        description: 'Version bump (jump selects minor on 0.x and major otherwise)'
+        description: 'Use leap for breaking changes: minor on 0.x, major otherwise.'
         type: choice
-        options: [patch, minor, major, jump]
+        options: [patch, minor, major, leap]
         default: patch
         required: true
 jobs:

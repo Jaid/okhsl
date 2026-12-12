@@ -37,6 +37,15 @@ All methods are also named exports:
 import {bytes, css, fromHex, fromHsl, fromRgb, hsl, integer, okhsl} from 'okhsl'
 ```
 
+If you only need packed sRGB, `okhsl/integer` default-exports the same function as `okhsl.integer` without loading the root API:
+
+```ts
+import hsl from 'okhsl/integer'
+
+hsl(346, 86, 67) // 0xf26bbc
+hsl([346, 86, 67], 50) // 0xf26bbc80
+```
+
 ## Input forms
 
 The channel-based methods accept positional channels, a readonly tuple or an object. For OkHSL and standard HSL inputs, omitted or `undefined` channels default independently to hue `0`, saturation `100` and lightness `50`. RGB input requires all three channels.
@@ -96,7 +105,7 @@ bun install --frozen-lockfile
 bun run validate
 ```
 
-`validate` runs ESLint, TypeScript, the Bun tests and the production build. `bun run build` uses Bundil to create the npm package in `dist/okhsl/production/`, with `lib.js` and `lib.d.ts` as its public entry points.
+`validate` runs ESLint, TypeScript, the Bun tests and the production build. `bun run build` uses Bundil to create the npm package in `dist/okhsl/production/`, with JavaScript and TypeScript declarations for both `okhsl` and `okhsl/integer`.
 
 ## Attribution
 

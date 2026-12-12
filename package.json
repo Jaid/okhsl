@@ -16,6 +16,10 @@
     "type": "git",
     "url": "git+https://github.com/Jaid/okhsl.git"
   },
+  "exports": {
+    ".": "./src/main.ts",
+    "./integer": "./src/integer.ts"
+  },
   "scripts": {
     "build": "bundil",
     "lint": "bunx --bun eslint . --max-warnings 0",

@@ -1,8 +1,9 @@
-import type {Channels, ChannelsWithAlpha} from '../src/main.ts'
+import type {Channels, ChannelsWithAlpha} from 'okhsl'
 
 import {expect, expectTypeOf, test} from 'bun:test'
 
-import okhsl, {bytes, css, fromHex, fromHsl, fromRgb, hsl, integer} from '../src/main.ts'
+import okhsl, {bytes, css, fromHex, fromHsl, fromRgb, hsl, integer} from 'okhsl'
+import integerOnly, * as integerEntry from 'okhsl/integer'
 
 test('hex uses percentage alpha, bytes use byte alpha and RGB preserves percentage alpha', () => {
   const picker = [213, 92, 67] as const
@@ -37,6 +38,14 @@ test('integer packs unsigned sRGB with optional trailing percentage alpha', () =
   expect(okhsl.integer([346, 86, 67], 50)).toBe(0xF2_6B_BC_80)
   expect(integer([], 0)).toBe(0xD7_00_71_00)
   expect(integer({l: 100}, 100)).toBe(0xFF_FF_FF_FF)
+})
+test('the integer subpath exports only the root integer function as its default', () => {
+  expect(Object.keys(integerEntry)).toEqual(['default'])
+  expect(integerOnly).toBe(okhsl.integer)
+  expect(integerOnly).toBe(integer)
+  expectTypeOf(integerOnly).toEqualTypeOf<typeof okhsl.integer>()
+  expect(integerOnly(346, 86, 67)).toBe(0xF2_6B_BC)
+  expect(integerOnly([346, 86, 67], 50)).toBe(0xF2_6B_BC_80)
 })
 test('CSS drops opaque alpha and shortens only exactly representable bytes', () => {
   const picker = [115, 100, 89] as const

@@ -3,6 +3,8 @@ on:
   push:
     tags:
       - v*
+  repository_dispatch:
+    types: [bumped]
 jobs:
   publish:
     uses: Jaid/workflows/.github/workflows/publishPackage.yml@main

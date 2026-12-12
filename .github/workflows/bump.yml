@@ -1,0 +1,18 @@
+name: bump
+on:
+  workflow_dispatch:
+    inputs:
+      bumpAmount:
+        description: 'Version bump (jump selects minor on 0.x and major otherwise)'
+        type: choice
+        options: [patch, minor, major, jump]
+        default: patch
+        required: true
+jobs:
+  bump:
+    uses: Jaid/workflows/.github/workflows/bump.yml@main
+    permissions:
+      contents: write
+    with:
+      bumpAmount: ${{ inputs.bumpAmount }}
+      updateFiles: true
